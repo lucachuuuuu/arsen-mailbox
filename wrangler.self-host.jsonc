@@ -1,0 +1,27 @@
+// Self-host config for my-mailbox (Cloudflare Workers Builds deploy).
+// Secrets are stored as Worker secrets, not here: TURNSTILE_SECRET, SOURCE_HASH_KEY.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-mailbox",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none" },
+  "observability": { "enabled": false, "logs": { "enabled": false, "invocation_logs": false } },
+  "logpush": false,
+  "triggers": { "crons": ["17 * * * *"] },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "my-mailbox",
+    "database_id": "ee99e5a0-bd17-4ebe-8d86-1a5865015751",
+    "migrations_dir": "migrations"
+  }],
+  "vars": {
+    "PUBLIC_BASE_URL": "https://my-mailbox.giant0521.workers.dev",
+    "IMAGE_UPLOADS": "off",
+    "KEY_EPOCH": "0",
+    "SIGNUP_OPEN": "invite",
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGY9XRjvowxms0St"
+  }
+}
